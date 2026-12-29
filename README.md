@@ -6,10 +6,14 @@ You made this from `HalcyonOps/repo-template`. Four steps and the fleet audit
 goes quiet. Skipping them is how repos drift, which is the whole reason this
 template exists.
 
-1. **Install the commit guard.** It's not automatic, git never copies hooks.
+1. **Install the commit guard.** Git does not copy hooks on clone.
+
+   Install the guard at the root of a fresh canonical clone only if Git uses
+   the default hooks directory (`core.hooksPath` is unset). `cp -n` skips an
+   existing hook. If you already manage hooks, add the guard to that setup.
 
    ```bash
-   cp scripts/pre-commit-worktree-guard .git/hooks/pre-commit
+   cp -n scripts/pre-commit-worktree-guard .git/hooks/pre-commit
    ```
 
 2. **Check the license.** MIT is here because most code is meant to be reused.

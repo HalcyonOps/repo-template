@@ -27,9 +27,16 @@ The two that catch people out:
 ## Working here
 
 One issue, one branch, one worktree under `.claude/worktrees/<slug>` (already
-gitignored), one PR, then prune. `scripts/pre-commit-worktree-guard` refuses
-commits from the canonical clone, but only once it's installed, and git never
-copies hooks on clone. See step 1 of the setup in the README.
+gitignored), one PR, then prune. The guard blocks commits from the
+canonical clone while linked worktrees exist and warns otherwise.
+
+Install the guard at the root of a fresh canonical clone only if Git uses
+the default hooks directory (`core.hooksPath` is unset). `cp -n` skips an
+existing hook. If you already manage hooks, add the guard to that setup.
+
+```bash
+cp -n scripts/pre-commit-worktree-guard .git/hooks/pre-commit
+```
 
 ## Invariants
 
